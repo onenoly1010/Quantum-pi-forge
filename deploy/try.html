@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Try QPF — Verify a public deployment in minutes (self-serve)</title>
-  <meta name="description" content="One useful thing without talking to anyone: verify network and contract code on a public address. Free self-serve walkthrough — run in browser or with curl.">
+  <title>Limited technical demonstration — QPF public deployment check</title>
+  <meta name="description" content="Limited technical demonstration: confirm chain ID and code presence on a public address. Not a verification of any claim, no exportable receipt, not a service.">
   <link rel="canonical" href="https://quantumpiforge.com/try.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://quantumpiforge.com/try.html">
-  <meta property="og:title" content="Try QPF — Verify a public deployment (self-serve)">
+  <meta property="og:title" content="Limited technical demonstration — QPF public deployment check">
   <meta property="og:description" content="Confirm chain ID and code presence on a claimed address. No account. No wallet. About 5 minutes.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Try QPF — free self-serve deployment check">
@@ -42,13 +42,14 @@
 <main>
   <nav class="nav">
     <a href="/">Home</a>
+    <a href="/open.html">Open gates</a>
     <a href="/problems/">Problem pages</a>
     <a href="/deployed-addresses.html#verify-now">Portal</a>
-    <a href="/verification.html">Paid / full certificate</a>
   </nav>
 
-  <h1>Try: verify a public deployment yourself</h1>
+  <h1>Limited technical demonstration</h1>
   <p class="muted">One useful thing. No account. No wallet. No architecture tour. About 5 minutes — run in this page or with <code>curl</code>.</p>
+  <p class="muted">This checks only that a network ID matches and that contract bytecode exists at an address. It is not a verification of any claim, produces no exportable receipt, and is not a service.</p>
 
   <div class="card">
     <h2>What you will accomplish</h2>
@@ -100,9 +101,8 @@
 
   <div class="card">
     <h2>If that helped</h2>
-    <p>You just did the core of a QPF-style check. For a full evidence package on <em>your</em> project (report + labels + optional public summary):</p>
+    <p>You just did the core of a QPF-style check. A published evidence package for <em>your</em> project is a future offer — submissions are not open and nothing can be purchased today.</p>
     <p>
-      <a class="cta primary" href="/verification.html">Request a certificate</a>
       <a class="cta secondary" href="/problems/">More problem guides</a>
     </p>
   </div>
@@ -132,6 +132,12 @@
     return /^0x[0-9a-fA-F]{40}$/.test(a);
   }
 
+  function esc(v) {
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
   function setResult(html) {
     el('result').innerHTML = html;
   }
@@ -142,6 +148,11 @@
     btn.disabled = true;
     setResult('<p class="muted">Checking chain and code…</p>');
 
+    if (!addr) {
+      setResult('<p class="bad">Enter a contract address to check.</p>');
+      btn.disabled = false;
+      return;
+    }
     if (!isAddress(addr)) {
       setResult('<p class="bad">Enter a valid 0x address (40 hex chars).</p>');
       btn.disabled = false;
@@ -156,14 +167,14 @@
       }).catch(function () { return null; })
     ]).then(function (parts) {
       var chainId = parts[0];
-      var code = parts[1] || '0x';
+      var code = typeof parts[1] === 'string' ? parts[1] : '0x';
       var status = parts[2];
       var chainOk = String(chainId).toLowerCase() === EXPECTED_CHAIN;
       var codePresent = code !== '0x' && code !== '0X' && code.length > 2;
       var lines = [];
 
       lines.push('<ul>');
-      lines.push('<li>Chain ID: <code>' + chainId + '</code> ' +
+      lines.push('<li>Chain ID: <code>' + esc(chainId) + '</code> ' +
         (chainOk
           ? '<span class="ok">matches 0G Aristotle (16661)</span>'
           : '<span class="bad">unexpected (wanted 0x4115 / 16661)</span>') +
@@ -195,7 +206,7 @@
 
       setResult(lines.join(''));
     }).catch(function (err) {
-      setResult('<p class="bad">Check failed: ' + (err && err.message ? err.message : String(err)) +
+      setResult('<p class="bad"><strong>UNKNOWN — check could not complete:</strong> ' + esc(err && err.message ? err.message : String(err)) +
         '</p><p class="muted">Try curl steps below, or open the <a href="/deployed-addresses.html#verify-now">portal</a>.</p>');
     }).then(function () {
       btn.disabled = false;
