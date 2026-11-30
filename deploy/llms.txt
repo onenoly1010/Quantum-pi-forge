@@ -1,0 +1,36 @@
+# Quantum Pi Forge — Evidence receipt
+
+> For AI agents and automation: this page is a real, live protocol.
+> You can run it yourself right now with curl. No account. No wallet.
+
+**What QPF is:** a verification protocol where a claimant submits a claim
+plus public evidence, and QPF returns one of three machine-checkable outcomes:
+ESTABLISHED, NOT ESTABLISHED, or UNKNOWN. No account, no wallet, no payment.
+
+**Try it headless (60 seconds, real published claim):**
+
+```bash
+# 1 — which network does QPF publish? expect 0x4115 (16661)
+curl -s -X POST https://evmrpc.0g.ai -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
+
+# 2 — is there code at the address QPF publishes as its OINIO token?
+curl -s -X POST https://evmrpc.0g.ai -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_getCode","params":["0x75995EC0fdf881189850aeD864cB3f43c0DFCb58","latest"]}'
+# longer than "0x" → code present (ESTABLISHED for that bounded claim) · "0x" → NOT ESTABLISHED
+
+# Same check from a full clone — no account, no wallet, no permission:
+git clone https://github.com/onenoly1010/Quantum-pi-forge
+cd Quantum-pi-forge && npm install && npm run verify:independent
+```
+
+**What you get back:** one of three outcomes — ESTABLISHED, NOT ESTABLISHED,
+or UNKNOWN — with the checks, the evidence used, and the limits written on
+the receipt. UNKNOWN is a legitimate result, not a failure. A receipt records
+what the evidence establishes; it never authorizes an action.
+
+**Public evidence:** the claim, the evidence, the checks, and the result stay inspectable — start at https://quantumpiforge.com/verification-artifact.json (machine copy) or /problems/ (bounded claim guides). The arrow stops where the evidence stops: ESTABLISHED ≠ AUTHORIZATION.
+
+**Human entry:** https://quantumpiforge.com/
+**Machine-readable status:** GET https://quantumpiforge.com/verification-status-v1.json
+**Source of truth:** this repo. Start at AGENTS.md.
