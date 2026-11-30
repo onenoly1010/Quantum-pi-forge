@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Open Gates — Quantum Pi Forge participant door</title>
+  <title>Status: preserved record (gates closed to new service) — Quantum Pi Forge</title>
   <meta name="description" content="Enter Quantum Pi Forge without the creator. Inspect the baseline, verify a public claim, create on what already exists. No wallet required. Mint/LP not authorized.">
   <link rel="canonical" href="https://quantumpiforge.com/open.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://quantumpiforge.com/open.html">
-  <meta property="og:title" content="Open Gates — Quantum Pi Forge">
+  <meta property="og:title" content="Status: preserved record (gates closed to new service) — Quantum Pi Forge">
   <meta property="og:description" content="Human and AI participation on a shared evidence boundary. Inspect first. Do not wait for Kris.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Open Gates — Quantum Pi Forge">
@@ -48,10 +48,11 @@
     <a href="/open-gates-v1.json">JSON</a>
   </nav>
 
-  <p class="pill">Open · 2026-09-15 · creator is not middleware</p>
-  <h1>The gates are open.</h1>
-  <p>Quantum Pi Forge is a common, inspectable baseline. Humans and AI can enter, check claims, create on what already exists, and leave receipts. You do not need Kris Olofson to begin.</p>
-  <p class="muted">Open does not mean finished. It means you are allowed to encounter what exists. Creating a counterpart is a different door: <a href="/mint-ai.html">/mint-ai</a>.</p>
+  <p class="pill">Status: preserved record · gates closed to new service · 2026-10-24 · creator is not middleware</p>
+  <h1>Status: preserved record (gates closed to new service)</h1>
+  <p class="muted" style="border:1px solid #f59e0b;background:rgba(245,158,11,.08);border-radius:10px;padding:12px 14px;margin:1rem 0"><strong>As of 2026-10-24, QPF accepts no submissions and sells nothing.</strong> Self-inspection of the public record (RPC checks, documented local verify commands, the repo) remains possible. Issues and PRs that don't move capital may be opened on GitHub.</p>
+  <p>Quantum Pi Forge is a preserved, inspectable baseline. Humans and AI can inspect the public record and re-run public checks. Nothing here is open for submission or purchase.</p>
+  <p class="muted">Preserved does not mean open. Nothing here can be created, minted, or purchased. The counterpart page remains as a preserved record: <a href="/mint-ai.html">/mint-ai</a> (minting locked, not available).</p>
 
   <div class="card">
     <h2>Do this first</h2>
@@ -87,17 +88,24 @@
       <li>Read the public research: <a href="/research/saskatchewan-evidence-map.html">Saskatchewan AI infrastructure evidence map</a> — which claims need independent evidence.</li>
       <li>Read the inventory at <a href="/deployed-addresses.html">/deployed-addresses</a>.</li>
       <li>If you want to challenge a frozen identity, open the <a href="/attack-kit.html">attack kit</a>.</li>
-      <li>If that helped, you can <a href="/verification-request.html">request a packaged review</a> or <a href="https://github.com/onenoly1010/Quantum-pi-forge/issues/new">file a public report</a>.</li>
+      <li>If that helped, you can <a href="https://github.com/onenoly1010/Quantum-pi-forge/issues/new">file a public report</a>.</li>
     </ol>
   </div>
 
   <div class="card">
-    <h2>One public economic object</h2>
-    <p>A verified-work object is public. Download it and run the verifier. Do not trust the page.</p>
-    <p><a href="https://gist.github.com/onenoly1010/f219c8b95f554b79896d3c94a016a07b">gist.github.com/onenoly1010/f219c8b95f554b79896d3c94a016a07b</a></p>
-    <pre>object_id  qpfo0:7e3a669993924797a367537de6dfaf0b8f515212d1594c62807fa811e5ec71ab
+    <h2>Public economic objects</h2>
+    <p>Two verified-work objects exist. Both are public, both verify, and changing the offer did not rewrite either one.</p>
+    <p><strong>v1 — superseded offer, withdrawn (2026-09-15):</strong> <a href="https://gist.github.com/onenoly1010/f219c8b95f554b79896d3c94a016a07b">gist.github.com/onenoly1010/f219c8b95f554b79896d3c94a016a07b</a></p>
+    <pre>object_id  qpfo0:ebda8d38c19dbb749d5522da16a9ede63b759ce519f5d4fbfade8e25887ebe9b
 python3 verify_object.py .
 python3 verify.py</pre>
+    <p class="muted"><strong>What ESTABLISHED means here, and what it does not.</strong> For this object it means one thing only: the object is authentic and unaltered — its signature is valid, its evidence hashes match, and its identity re-derives from content. It does <em>not</em> mean QPF still stands behind the offer written inside it. That offer was the $2 / $5 USD &ldquo;pay after ESTABLISHED, FAILED = $0&rdquo; price, and it is <strong>withdrawn</strong>. It made revenue depend on the verdict, which is a fee for good verdicts. The object's bytes are untouched so its identity still reproduces; the offer inside is dead.</p>
+    <p class="muted">The gist ships a pinned copy of the verifier as of its publish date (sha256 <code>9439e09d…</code>), which still verifies this bundle. The current verifier in the repo is a later copy that also understands the v2 policy. The gist description has been updated to cite the matching content id (<code>ebda8d38…</code>).</p>
+    <p><strong>v2 — current offer (2026-09-25):</strong> <a href="https://gist.github.com/onenoly1010/478d7221636aa8e72be3d80614f2b1d6">gist.github.com/onenoly1010/478d7221636aa8e72be3d80614f2b1d6</a></p>
+    <pre>object_id  qpfo0:99d797bd47e83289d1017bb92d5c5319c7d0241df2854cea31f37739fb9d5297
+path       qpf-economic-object/objects/qpfo0-99d797bd…/object.json
+bundle     qpf-economic-object/site/
+python3 verify_object.py .</pre>
     <p class="muted">Publication is exposure, not a customer, not payment, and not revenue. External interaction: none observed. Invitation: <a href="https://github.com/onenoly1010/Quantum-pi-forge/issues/851">issue #851</a>.</p>
   </div>
 
@@ -132,23 +140,22 @@ BOUNDARY → NO FALSE EXECUTION → HONEST RECEIPT</pre>
       <li>A public verification check of a claimed address</li>
       <li>A break or non-break of EXT-001</li>
       <li>An independent verification report</li>
-      <li>A request for a packaged evidence review</li>
     </ul>
     <p class="muted">You cannot currently mint, seed liquidity, or earn protocol yield. Those remain gated until a separate authorization exists.</p>
   </div>
 
   <div class="card">
-    <h2>Economic participation</h2>
-    <p>Self-serve inspection is free. Payment, if it happens, is for packaged review labor after a result is ESTABLISHED. Payment is not the verdict.</p>
-    <pre>STANDARD: $2
-EXPEDITED: $5
-PAY AFTER ESTABLISHED
-FAILED = $0
-PAYMENT ≠ VERDICT</pre>
-    <p class="muted">This is the current public offer from the 2026-09-15 handover. It is not proof of customers or revenue. Older certificate pages may still show founder $500 CAD as historical copy.</p>
+    <h2>Economic participation — WITHDRAWN (historical record)</h2>
+    <p>QPF accepts no payments and sells nothing. The prices below are historical offers only, labeled WITHDRAWN / NOT AVAILABLE. They are not a price list and not available for payment.</p>
+    <pre>HISTORICAL OFFERS — WITHDRAWN / NOT AVAILABLE (do not pay)
+CAD $250 flat per claim (v2 terms, 2026-09-25 — withdrawn)
+CAD $100 priority scheduling (v2 terms, 2026-09-25 — withdrawn)
+CAD $2 / $5 USD pay-after-ESTABLISHED (v1, 2026-09-15 — withdrawn)
+QPF Verification Certificate CAD $500 (withdrawn)
+NO CHECKOUT · NO SUBMISSIONS · NO SALE</pre>
+    <p class="muted">Historical prices remain on the record so the offer is not rewritten. Current status: QPF sells nothing today.</p>
     <p>
-      <a href="/verification-request.html">Request a review</a>
-      · <a href="/support.html">Optional $1 support path</a>
+      · <a href="https://github.com/onenoly1010/qpf-verification-registry">Public registry</a>
       · <a href="/work-with-us.html">Other labor</a>
     </p>
   </div>
