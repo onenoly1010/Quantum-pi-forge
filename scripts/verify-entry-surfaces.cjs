@@ -17,6 +17,13 @@ const requiredFiles = [
   'try.html',
   'open.html',
   'open-gates-v1.json',
+  'meet.html',
+  'meet.js',
+  'front-door-cell.json',
+  'mint-ai.html',
+  'counterpart.js',
+  'birth.html',
+  'birth-client.js',
   'verification.html',
   'verification-certificate.html',
   'verification-request.html',
@@ -37,8 +44,13 @@ const requiredFiles = [
 
 /** title substring that must appear in the dedicated page (case-sensitive) */
 const titleMustInclude = {
-  'try.html': 'Try QPF',
-  'open.html': 'Open Gates',
+  // PR #906: /try was retitled to say plainly it is a limited demo, not a service.
+  'try.html': 'Limited technical demonstration',
+  // PR #906: /open now states gates are closed and the page is a preserved record.
+  'open.html': 'preserved record (gates closed to new service)',
+  'meet.html': 'Meet a co-creator',
+  'mint-ai.html': 'Mint your AI',
+  'birth.html': 'Watch your AI come to life',
   'problems/index.html': 'Problems QPF',
   'verification.html': 'Verification',
   'support.html': 'Support / Build With QPF',
@@ -88,6 +100,15 @@ for (const rel of requiredFiles) {
     }
     if (!/quantumpiforge\.com\/open\.html/.test(body)) {
       errors.push('sitemap.xml missing open.html URL');
+    }
+    if (!/quantumpiforge\.com\/meet\.html/.test(body)) {
+      errors.push('sitemap.xml missing meet.html URL');
+    }
+    if (!/quantumpiforge\.com\/mint-ai\.html/.test(body)) {
+      errors.push('sitemap.xml missing mint-ai.html URL');
+    }
+    if (!/quantumpiforge\.com\/birth\.html/.test(body)) {
+      errors.push('sitemap.xml missing birth.html URL');
     }
     if (!/quantumpiforge\.com\/support\.html/.test(body)) {
       errors.push('sitemap.xml missing support.html URL');
@@ -140,8 +161,17 @@ if (index) {
   if (!index.includes('/open.html') && !index.includes('href="/open"')) {
     errors.push('index.html missing link to /open.html');
   }
-  if (!index.includes('/problems/')) {
-    errors.push('index.html missing link to /problems/');
+  // PR #906 removed home links to /meet.html, /mint-ai.html and /problems/
+  // (those pages still exist and are still required in out/ above). The home
+  // page now routes strangers to the verifiable record instead; assert those.
+  if (!index.includes('/deployed-addresses.html')) {
+    errors.push('index.html missing link to /deployed-addresses.html');
+  }
+  if (!index.includes('/what-it-does.html')) {
+    errors.push('index.html missing link to /what-it-does.html');
+  }
+  if (!index.includes('/verification-request.html')) {
+    errors.push('index.html missing link to /verification-request.html');
   }
   if (!index.includes('/support.html')) {
     errors.push('index.html missing link to /support.html');
@@ -149,8 +179,13 @@ if (index) {
   if (!index.includes('/verification-artifact.html')) {
     errors.push('index.html missing link to /verification-artifact.html');
   }
-  if (!/Know what is real/i.test(index)) {
-    errors.push('index.html missing discoverability hero phrase "Know what is real"');
+  // PR #906 replaced the hero "Know what is real" with the current h1 wording.
+  if (!/It needs verifiable boundaries/i.test(index)) {
+    errors.push('index.html missing hero phrase "It needs verifiable boundaries"');
+  }
+  // Home page title must identify it as the preserved technical record.
+  if (!/<title>[^<]*Preserved Technical Record/i.test(index)) {
+    errors.push('index.html title missing "Preserved Technical Record"');
   }
 }
 
