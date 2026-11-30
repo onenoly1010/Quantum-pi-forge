@@ -18,6 +18,12 @@ const deployDir = path.join(rootDir, 'deploy');
 
 const staticFiles = [
   { src: 'deploy/_headers', dest: '_headers', fallback: '_headers' },
+  // Not-found page: Cloudflare Pages serves /404.html for any path that does
+  // not match a static asset or redirect. Without it the site SPA-falls back to
+  // index.html (HTTP 200 homepage) for nonexistent URLs, which let a stranger
+  // mistake a nonexistent path for a real QPF page. Source of truth is
+  // deploy/404.html (NOT repo-root 404.html, which is a different page).
+  { src: 'deploy/404.html', dest: '404.html' },
   { src: 'deploy/index.html', dest: 'index.html' },
   { src: 'deploy/dao.html', dest: 'dao.html' },
   { src: 'deploy/resonate.html', dest: 'resonate.html' },
@@ -29,8 +35,21 @@ const staticFiles = [
   { src: 'deploy/verification-artifact.html', dest: 'verification-artifact.html' },
   { src: 'deploy/verification-artifact.json', dest: 'verification-artifact.json' },
   { src: 'deploy/verification-request.html', dest: 'verification-request.html' },
+  // Claim intake loop (no email): submission form client + private status page
+  { src: 'deploy/claim-client.js', dest: 'claim-client.js' },
+  { src: 'deploy/claim-status.html', dest: 'claim-status.html' },
   // Phase A public entry (discoverability / self-serve / certificate)
   { src: 'deploy/try.html', dest: 'try.html' },
+  { src: 'deploy/open.html', dest: 'open.html' },
+  { src: 'deploy/open-gates-v1.json', dest: 'open-gates-v1.json' },
+  { src: 'deploy/meet.html', dest: 'meet.html' },
+  { src: 'deploy/meet.js', dest: 'meet.js' },
+  { src: 'deploy/front-door-cell.json', dest: 'front-door-cell.json' },
+  { src: 'deploy/mint-ai.html', dest: 'mint-ai.html' },
+  { src: 'deploy/counterpart.js', dest: 'counterpart.js' },
+  { src: 'deploy/birth.html', dest: 'birth.html' },
+  { src: 'deploy/birth-client.js', dest: 'birth-client.js' },
+  { src: 'deploy/attack-kit.html', dest: 'attack-kit.html' },
   { src: 'deploy/verification.html', dest: 'verification.html' },
   { src: 'deploy/verification-certificate.html', dest: 'verification-certificate.html' },
   // One Public File — Verification Experiment #001 (staged; publish requires
@@ -42,6 +61,8 @@ const staticFiles = [
   { src: 'deploy/pilot-receipts.html', dest: 'pilot-receipts.html', optional: true },
   { src: 'deploy/robots.txt', dest: 'robots.txt' },
   { src: 'deploy/sitemap.xml', dest: 'sitemap.xml' },
+  { src: 'deploy/llms.txt', dest: 'llms.txt' },
+  { src: 'deploy/research/saskatchewan-evidence-map.html', dest: 'research/saskatchewan-evidence-map.html' },
   { src: 'deploy/why-this-matters.html', dest: 'why-this-matters.html' },
   { src: 'deploy/human-onboarding.html', dest: 'human-onboarding.html' },
   { src: 'deploy/deployed-addresses.html', dest: 'deployed-addresses.html' },
@@ -76,6 +97,8 @@ const staticDirs = [
   { src: 'receipts/human-cockpit', dest: 'receipts/human-cockpit', optional: true },
   // Discoverability problem guides + index
   { src: 'deploy/problems', dest: 'problems', optional: false },
+  // Attack kit — frozen evidence package served for public reproduction
+  { src: 'deploy/attack-kit', dest: 'attack-kit', optional: false },
   // Public mint / model metadata — required (served as application/json via _headers)
   { src: 'metadata', dest: 'metadata', optional: false },
 ];
@@ -176,6 +199,9 @@ function writeVersionManifest() {
 
 function writeRedirects() {
   const redirects = [
+    // Do not rewrite /open -> /open.html. Cloudflare Pages already serves
+    // open.html at /open and 308s /open.html to /open. A 200 rewrite here
+    // created a 308 loop (same class as #801 verification-artifact).
     '/trust/* /trust/:splat 200',
     // Pi-network production_dashboard removed from public routes (see gated stub page).
     '/dashboard /frontend/dashboard-gated.html 200',
@@ -325,4 +351,48 @@ await (async () => {
 if (fs.existsSync('api')) {
   fs.cpSync('api', 'out/api', { recursive: true });
   console.log('OK copied api/ -> out/api');
+}
+
+// Front-door meet function only — do not copy the rest of functions/ (would
+// activate unused handlers). Pages Functions live at out/functions/.
+if (fs.existsSync('functions/meet-propose.js')) {
+  fs.mkdirSync(path.join(outputDir, 'functions'), { recursive: true });
+  fs.copyFileSync(
+    path.join(rootDir, 'functions/meet-propose.js'),
+    path.join(outputDir, 'functions/meet-propose.js'),
+  );
+  console.log('OK copied functions/meet-propose.js -> out/functions/meet-propose.js');
+}
+if (fs.existsSync('functions/meet-interact.js')) {
+  fs.mkdirSync(path.join(outputDir, 'functions'), { recursive: true });
+  fs.copyFileSync(
+    path.join(rootDir, 'functions/meet-interact.js'),
+    path.join(outputDir, 'functions/meet-interact.js'),
+  );
+  console.log('OK copied functions/meet-interact.js -> out/functions/meet-interact.js');
+}
+if (fs.existsSync('functions/link-external.js')) {
+  fs.mkdirSync(path.join(outputDir, 'functions'), { recursive: true });
+  fs.copyFileSync(
+    path.join(rootDir, 'functions/link-external.js'),
+    path.join(outputDir, 'functions/link-external.js'),
+  );
+  console.log('OK copied functions/link-external.js -> out/functions/link-external.js');
+}
+for (const dir of ["functions/_lib", "functions/birth", "functions/ai"]) {
+  if (fs.existsSync(dir)) {
+    fs.cpSync(dir, path.join(outputDir, dir), { recursive: true });
+    console.log("OK copied " + dir + " -> out/" + dir);
+  }
+}
+
+// Claim intake endpoint (/api/claim) — the email-free customer loop. Lives at
+// out/functions/api/claim.js so Pages serves POST/GET/PUT /api/claim.
+if (fs.existsSync('functions/api/claim.js')) {
+  fs.mkdirSync(path.join(outputDir, 'functions/api'), { recursive: true });
+  fs.copyFileSync(
+    path.join(rootDir, 'functions/api/claim.js'),
+    path.join(outputDir, 'functions/api/claim.js'),
+  );
+  console.log("OK copied functions/api/claim.js -> out/functions/api/claim.js");
 }
